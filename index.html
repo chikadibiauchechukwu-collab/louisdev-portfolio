@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Louis Dev | Frontend Engineer</title>
+    <meta name="description" content="Louis Dev (Anyanwu Chikadibia) is a frontend engineer in Rivers State, Nigeria, building fast, considered interfaces with React and TypeScript." />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0e0e10" />
+    <script>
+      // Runs before first paint: apply saved (or system) theme, accent and contrast so nothing flashes.
+      (function () {
+        var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var t = g("louisdev-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        var a = g("louisdev-accent");
+        if (["violet", "blue", "emerald", "rose", "amber"].indexOf(a) < 0) a = "violet";
+        var d = document.documentElement;
+        d.setAttribute("data-theme", t);
+        d.setAttribute("data-accent", a);
+        if (g("louisdev-contrast") === "high") d.setAttribute("data-contrast", "high");
+        d.style.colorScheme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "light" ? "#f7f6f3" : "#0e0e10");
+      })();
+    </script>
+    <meta property="og:title" content="Louis Dev | Frontend Engineer" />
+    <meta property="og:description" content="Fast, considered interfaces with React and TypeScript. Plus Viscerion Labs, a 3D health animation channel." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%238b7cf6'%3EL%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Geist:wght@300..700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #0e0e10;
+  --color-raised: #151518;
+  --color-line: #27272c;
+  --color-paper: #ecebe7;
+  --color-muted: #9a98a2;
+  --color-accent: #8b7cf6;
+  --color-accent-soft: #b3a9fa;
+  --color-accent-hover: #a597fa;
+  --color-on-accent: #0e0e10;
+  --color-scrim: #000000;
+}
+
+/* ---------- Design tokens ----------
+   Surfaces/text come from the theme (data-theme), the accent family from the preset (data-accent),
+   and data-contrast="high" strengthens text and borders. Components only use the tokens above. */
+:root { color-scheme: dark; --shadow-soft: none; --shadow-lift: none; }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f7f6f3;
+  --color-raised: #ffffff;
+  --color-line: #e2dfd8;
+  --color-paper: #17161a;
+  --color-muted: #5d5b66;
+  --color-accent: #6d4fe0;
+  --color-accent-soft: #5a3fc7;
+  --color-accent-hover: #5a3fc7;
+  --color-on-accent: #ffffff;
+  --shadow-soft: 0 1px 2px rgb(23 22 26 / 0.05), 0 8px 24px -8px rgb(23 22 26 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(23 22 26 / 0.05), 0 24px 56px -16px rgb(23 22 26 / 0.22);
+}
+
+/* Accent presets: dark */
+:root[data-accent="blue"]    { --color-accent:#4c9aff; --color-accent-soft:#8dbcff; --color-accent-hover:#74adff; --color-on-accent:#0e0e10; }
+:root[data-accent="emerald"] { --color-accent:#34d399; --color-accent-soft:#6fe3b8; --color-accent-hover:#5ce0ae; --color-on-accent:#0e0e10; }
+:root[data-accent="rose"]    { --color-accent:#fb7185; --color-accent-soft:#fda4af; --color-accent-hover:#fd8e9b; --color-on-accent:#0e0e10; }
+:root[data-accent="amber"]   { --color-accent:#fbbf24; --color-accent-soft:#fcd34d; --color-accent-hover:#fdcc4f; --color-on-accent:#0e0e10; }
+/* Accent presets: light */
+:root[data-theme="light"][data-accent="blue"]    { --color-accent:#1f64e0; --color-accent-soft:#1a4fb8; --color-accent-hover:#1a4fb8; --color-on-accent:#ffffff; }
+:root[data-theme="light"][data-accent="emerald"] { --color-accent:#047857; --color-accent-soft:#065f46; --color-accent-hover:#065f46; --color-on-accent:#ffffff; }
+:root[data-theme="light"][data-accent="rose"]    { --color-accent:#be123c; --color-accent-soft:#9f1239; --color-accent-hover:#9f1239; --color-on-accent:#ffffff; }
+:root[data-theme="light"][data-accent="amber"]   { --color-accent:#cc6f05; --color-accent-soft:#8a4b08; --color-accent-hover:#dc800f; --color-on-accent:#100a00; }
+
+/* High contrast */
+:root[data-contrast="high"] { --color-paper:#ffffff; --color-muted:#d2d0d9; --color-line:#6e6d79; }
+:root[data-theme="light"][data-contrast="high"] { --color-paper:#000000; --color-muted:#33313b; --color-line:#7b7885; }
+:root[data-contrast="high"] :focus-visible { outline-width: 3px; }
+
+.elev { box-shadow: var(--shadow-soft); }
+.elev-lift { box-shadow: var(--shadow-lift); }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 3px; border-radius: 4px; }
+
+.display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; line-height: 1.02; font-weight: 400; }
+.wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.h-section { font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
+.section { padding-block: clamp(5rem, 11vw, 9rem); }
+.rule { border-top: 1px solid var(--color-line); }
+.link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
+.link-u:hover { background-size: 100% 1px; }
+
+/* Short-lived class added only while the theme is switching, for a smooth cross-fade. */
+html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, fill .35s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Loading shimmer behind images until they fade in. */
+.skeleton {
+  background: linear-gradient(100deg, var(--color-raised) 30%, color-mix(in oklab, var(--color-line) 60%, var(--color-raised)) 50%, var(--color-raised) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .animate-spin { animation: none; }
+}
