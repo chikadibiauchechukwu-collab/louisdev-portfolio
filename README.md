@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Louis Dev portfolio
 
 React + TypeScript + Vite + Tailwind CSS v4 + Motion + Lucide React.
@@ -31,3 +32,7 @@ Keys saved in localStorage: `louisdev-theme`, `louisdev-accent`, `louisdev-contr
 
 ## 404 page
 `vercel.json` rewrites unknown paths to the app, which shows the branded 404 page.
+=======
+# louisdev-portfolio
+My personal frontend developer portfolio.
+>>>>>>> ea142bbee3bffda6a3716ac0a1ab5b859d28fa06
